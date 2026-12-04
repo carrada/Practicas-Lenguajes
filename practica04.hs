@@ -1,7 +1,7 @@
 import Data.List
 
 --Integrantes:
---
+-- Cristopher Emiliano Carrada Rodriguez
 --
 
 type ID = String
@@ -25,25 +25,30 @@ type Ctxt = [( ID , Type ) ]
 type Constraint = [( Type , Type ) ]
 
 
--- Tipos con Restriccion 
-tvar :: Type -> [IDt]
+-- Tipos con Restriccion
 
+tvar :: Type -> [IDt]
+tvar (X n)         = [n]
+tvar Nat           = []
+tvar TBool          = []
+tvar (Arrow t1 t2) = tvar t1 `union` tvar t2
+{-
 fresh :: [Type] -> Type
 
 rest :: [Type] -> Expr -> ([Type], Ctxt, Type, Constraint)
-rest xs (Num n) = 
-rest xs (Bool b) = 
-rest xs (Var id) = 
-rest xs (Sum e1 e2) = 
-rest xs (Prod e1 e2) = 
-rest xs (Lt e1 e2) = 
+rest xs (Num n) =
+rest xs (Bool b) =
+rest xs (Var id) =
+rest xs (Sum e1 e2) =
+rest xs (Prod e1 e2) =
+rest xs (Lt e1 e2) =
 rest xs (Gt e1 e2) =
 rest xs (Eq e1 e2) =
 rest xs (Suc e) =
 rest xs (Pred e) =
 rest xs (Not e) =
 rest xs (IsZero e) =
-rest xs (If e1 e2 e3) = 
+rest xs (If e1 e2 e3) =
 rest xs (Let var e1 e2) =
 rest xs (Fun arg e) =
 rest xs (App e1 e2) =
@@ -59,7 +64,12 @@ comp :: Substitution -> Substitution -> Substitution
 
 unif :: Constraint -> Substitution
 
+-}
 
 -- Inferencia de tipos
 
 infer :: Expr -> ( Ctxt , Type )
+infer e = (nub [(x, subst mu tx) | (x, tx) <- ctxt], subst mu t)
+  where
+    (_, ctxt, t, cnst) = rest [] e
+    mu = unif cnst
