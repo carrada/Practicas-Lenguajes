@@ -1,8 +1,9 @@
 import Data.List
 
 --Integrantes:
---
---
+-- Emilio Bocanegra Paniagua
+-- Juan Diego Hernández Becerril
+-- Carrada Rodriguez Cristopher Emiliano
 
 type ID = String
 data Expr = Num Int | Var ID | Bool Bool
@@ -160,8 +161,8 @@ unif _ = error "Fail: no es posible satisfacer todas las restricciones"
 
 -- Inferencia de tipos
 
-infer :: Expr -> ( Ctxt , Type )
-infer e = (nub [(x, subst mu tx) | (x, tx) <- ctxt], subst mu t)
+infer :: Expr -> (Ctxt, Type)
+infer e = length mu `seq` (nub [(x, subst mu tx) | (x, tx) <- ctxt], subst mu t)
   where
     (_, ctxt, t, cnst) = rest [] e
     mu = unif cnst
